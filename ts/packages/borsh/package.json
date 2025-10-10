@@ -1,6 +1,6 @@
 {
   "name": "@coral-xyz/borsh",
-  "version": "0.32.0",
+  "version": "0.32.1",
   "description": "Anchor Borsh",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -15,7 +15,7 @@
     "node": ">=10"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "node init && tsc",
     "test": "",
     "clean": "rm -rf dist"
   },

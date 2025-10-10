@@ -1,7 +1,7 @@
 {
   "name": "@coral-xyz/spl-token",
   "description": "Anchor client for Solana Program Library Token",
-  "version": "0.32.0",
+  "version": "0.32.1",
   "author": "acheron <acheroncrypto@gmail.com>",
   "license": "Apache-2.0",
   "repository": {
@@ -18,16 +18,16 @@
   "scripts": {
     "init:yarn": "yarn && yarn lint:fix && yarn build:yarn",
     "init:npm": "npm i && npm run lint:fix && npm run build:npm",
-    "build:yarn": "rimraf dist/ && yarn build:node && yarn build:browser",
-    "build:npm": "rimraf dist/ && npm run build:node && npm run build:browser",
-    "build:node": "tsc && tsc -p tsconfig.cjs.json",
-    "build:browser": "rollup --config",
+    "build:yarn": "node init && rimraf dist/ && yarn build:node && yarn build:browser",
+    "build:npm": "node init && rimraf dist/ && npm run build:node && npm run build:browser",
+    "build:node": "node init && tsc && tsc -p tsconfig.cjs.json",
+    "build:browser": "node init && rollup --config",
     "lint:fix": "prettier src/** -w",
     "lint": "prettier src/** --check",
     "watch": "tsc -p tsconfig.cjs.json --watch"
   },
   "dependencies": {
-    "@coral-xyz/anchor": "=0.32.0",
+    "@coral-xyz/anchor": "=0.32.1",
     "@native-to-anchor/buffer-layout": "=0.1.0"
   },
   "devDependencies": {
