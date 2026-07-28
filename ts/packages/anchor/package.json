@@ -22,9 +22,9 @@
     "node": ">=17"
   },
   "scripts": {
-    "build": "rimraf dist/ && yarn build:node && yarn build:browser",
-    "build:node": "cd ../borsh && yarn build && cd ../anchor-errors && yarn build && cd ../anchor && tsc && tsc -p tsconfig.cjs.json",
-    "build:browser": "rollup --config",
+    "build": "node init && rimraf dist/ && yarn build:node && yarn build:browser",
+    "build:node": "node init && cd ../borsh && yarn build && cd ../anchor-errors && yarn build && cd ../anchor && tsc && tsc -p tsconfig.cjs.json",
+    "build:browser": "node init && rollup --config",
     "lint:fix": "prettier src/** tests/** -w",
     "lint": "prettier src/** tests/** --check",
     "watch": "tsc -p tsconfig.cjs.json --watch",

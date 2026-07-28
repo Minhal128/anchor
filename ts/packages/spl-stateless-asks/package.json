@@ -18,10 +18,10 @@
   "scripts": {
     "init:yarn": "yarn && yarn lint:fix && yarn build:yarn",
     "init:npm": "npm i && npm run lint:fix && npm run build:npm",
-    "build:yarn": "rimraf dist/ && yarn build:node && yarn build:browser",
-    "build:npm": "rimraf dist/ && npm run build:node && npm run build:browser",
-    "build:node": "tsc && tsc -p tsconfig.cjs.json",
-    "build:browser": "rollup --config",
+    "build:yarn": "node init && rimraf dist/ && yarn build:node && yarn build:browser",
+    "build:npm": "node init && rimraf dist/ && npm run build:node && npm run build:browser",
+    "build:node": "node init && tsc && tsc -p tsconfig.cjs.json",
+    "build:browser": "node init && rollup --config",
     "lint:fix": "prettier src/** -w",
     "lint": "prettier src/** --check",
     "watch": "tsc -p tsconfig.cjs.json --watch"
